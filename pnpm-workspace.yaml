@@ -1,6 +1,6 @@
 allowBuilds:
   esbuild: true
-  '@roobli/md@https://codeload.github.com/roobli/md/tar.gz/39955fe91f767415edb8161496b48369a48373dc': true
+  '@roobli/md@https://codeload.github.com/roobli/md/tar.gz/223af4cdf81291ed921e4604b6a99222ce091655': true
 onlyBuiltDependencies:
   - esbuild
   - '@roobli/md'
