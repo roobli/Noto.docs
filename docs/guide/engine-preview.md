@@ -2,7 +2,7 @@
 
 This page dogfoods Noto’s markdown core — [`@roobli/md`](https://github.com/roobli/md) — inside the public docs site. The goal is **自举**: the docs can show what the engine sees, in the browser, without shipping the full Electron editor shell.
 
-Read-only for now. Parsing uses `parseBlocks` from `@roobli/md` (v0.1.24, the version Noto v0.0.4 ships). Blocks are mapped to simple HTML here; ProseMirror editing stays in the desktop app.
+Read-only for now. Parsing uses `parseBlocks` from `@roobli/md` (v0.1.25, the version Noto v0.1.1 ships; AGPL-3.0-only from this version, so this page bundles AGPL code). Blocks are mapped to simple HTML here; ProseMirror editing stays in the desktop app.
 
 ## Live render
 

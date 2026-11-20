@@ -10,7 +10,8 @@ Drafted from a review of every public roobli repository and adopted by the
 owner on 2026-09-29; the [decision log](./decisions) records each decision and
 what is still open. Facts were first written as of Noto `v0.0.2-alpha.113`
 and updated on 2026-10-20 to Noto `v0.0.3` and `@roobli/md` `v0.1.20`. The
-release status below was updated on 2026-11-03 for Noto `v0.0.4`.
+release status and licenses below were updated on 2026-11-20 for Noto
+`v0.1.1`, `@roobli/md` `v0.1.25` and `@roobli/vault` `v0.2.1`.
 :::
 
 This section is where the project writes down what it is trying to be, so that
@@ -66,7 +67,7 @@ it.
 | --- | --- | --- | --- |
 | Round-trip editors (Typora and most rich Markdown editors) | Yes | No: the whole file passes through a serializer | Typora did not load Noto's 2 MB corpus file in three minutes |
 | Decorated-source editors (live-preview modes, iA Writer, code editors) | Partly: you still edit the syntax | Yes, by construction | Not measured here |
-| **Noto** | **Yes** | **Yes, per block** | **Opens an 8 MB file in about a second and a quarter; not yet re-measured beside Typora** |
+| **Noto** | **Yes** | **Yes, per block** | **Opens an 8 MB file in about three seconds on the `macos-15` CI runner (`v0.1.1`); not yet re-measured beside Typora** |
 
 That table is the pitch. Noto should win the first two columns outright and
 stay honest about the third. It does not need to win anything else.
@@ -95,17 +96,19 @@ product. None of them is this one.
 
 ## The product line
 
-Seven public repositories exist. They are not seven products. The useful model
+Nine public repositories exist. They are not nine products. The useful model
 is the one Apple uses for Safari and WebKit: one product people use, one
 platform that makes it possible, and everything else either serves those two
 or waits its turn.
 
 | Repository | Role | License | Maturity | Proposed stance |
 | --- | --- | --- | --- | --- |
-| [Noto](https://github.com/roobli/Noto) | The product | AGPL-3.0-only | `0.0.4`, the second release outside alpha, unsigned | All roadmap focus. |
-| [@roobli/md](https://github.com/roobli/md) | The platform: Noto's engine | MIT | `0.1.x`, consumed by git tag | A library with a contract: changelog, API reference, semver, npm once the contract settles. |
+| [Noto](https://github.com/roobli/Noto) | The product | AGPL-3.0-only | `0.1.1`, released 19 November 2026, unsigned | All roadmap focus. |
+| [@roobli/md](https://github.com/roobli/md) | The platform: Noto's engine | AGPL-3.0-only from `v0.1.25`; `v0.1.24` and earlier MIT | `0.1.x`, consumed by git tag | A library with a contract: changelog, API reference, semver, npm once the contract settles. |
+| [@roobli/vault](https://github.com/roobli/vault) | The folder's memory, shared by a person and their agents | AGPL-3.0-only | `0.2.x`, consumed by git tag, embedded in Noto since `0.1.0` | A library and a command line with a contract, beside the engine. |
 | [Noto.docs](https://github.com/roobli/Noto.docs) | The front door, and the first web host of Noto's core | CC BY 4.0 for prose, MIT for code | Live; release facts generated at build time | The single source of truth for users, built with Noto's own engine ([web track](./roadmap#web)). |
-| [noto-plugin-template](https://github.com/roobli/noto-plugin-template) | Future ecosystem | MIT | Scaffold for a door not yet open | Keep, clearly labelled, until user-installed plugins ship. |
+| [noto-plugin-template](https://github.com/roobli/noto-plugin-template) | Plugin scaffold | MIT | Scaffold for a bundled trusted plugin; installable plugins start from [noto-plugins](https://github.com/roobli/noto-plugins) | Keep, and add a sandboxed example. |
+| [noto-plugins](https://github.com/roobli/noto-plugins) | The default plugin marketplace | None yet | An `index.json` and one example, pinned by digest | Grows as plugins are listed; each entry vouches for exact code. |
 | [@roobli/canvas](https://github.com/roobli/canvas) | Experiment | MIT | v0, no host | Freeze and label experimental until Noto decides to host canvas documents. |
 | [holt](https://github.com/roobli/holt) | Separate companion | MIT | `0.0.1`, unpublished | Outside Noto's story. Decide whether it is a product or a published personal tool. |
 | [.github](https://github.com/roobli/.github) | Organization profile and defaults | None | Minimal | Home of the shared contributing, security, conduct and issue-template defaults. |
