@@ -13,8 +13,6 @@ on:
 # back to the repository and no gh-pages branch is kept.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # A deploy that has started runs to the end; a newer one waits behind it.
 concurrency:
@@ -22,11 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -56,6 +51,35 @@ jobs:
         with:
           path: docs/.vitepress/dist
 
+  # Deploying is a job of its own. deploy-pages finds the site by listing the
+  # run's artifacts, and that listing can lag the upload: from the same job,
+  # a lookup a third of a second after the upload sometimes found nothing and
+  # failed the run (actions/deploy-pages#451, open). A new job starts seconds
+  # later, and re-running it alone reuses the uploaded site, where re-running
+  # a single job uploaded a second copy and failed on finding two.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
+    steps:
       - name: Deploy to Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # The lag has been measured at up to about a minute, and an attempt
+      # right after a miss reads the same stale listing, so the second try
+      # waits first.
+      - name: Wait for the site to be listed
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to Pages, second attempt
+        id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
