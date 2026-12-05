@@ -77,23 +77,45 @@ function compare(a: Parsed, b: Parsed): number {
   return pa.length - pb.length
 }
 
-const PLATFORMS: readonly { test: RegExp; platform: string; meta: string }[] = [
-  { test: /-macos-arm64\.zip$/, platform: 'macOS', meta: 'Apple silicon · .zip' },
-  { test: /-macos-x64\.zip$/, platform: 'macOS', meta: 'Intel · .zip' },
-  { test: /^NotoSetup-.*\.exe$/, platform: 'Windows', meta: 'x64 · installer' },
-  { test: /\.deb$/, platform: 'Linux', meta: 'Debian / Ubuntu · .deb' },
-  { test: /\.rpm$/, platform: 'Linux', meta: 'Fedora / openSUSE · .rpm' },
+/*
+ * One row per download a reader chooses between, each with the names it has
+ * had, newest first. From 0.1.2 releases carry a disk image per Mac, a setup
+ * wizard and a portable zip for Windows, and an AppImage; 0.1.1 and earlier
+ * carry a zip per Mac and Squirrel's NotoSetup. A release shows whichever it
+ * has, so the page is right on both sides of the change.
+ */
+type Candidate = { test: RegExp; meta: string }
+const PLATFORMS: readonly { platform: string; candidates: readonly Candidate[] }[] = [
+  { platform: 'macOS', candidates: [
+    { test: /-macos-arm64\.dmg$/, meta: 'Apple silicon · disk image' },
+    { test: /-macos-arm64\.zip$/, meta: 'Apple silicon · .zip' },
+  ] },
+  { platform: 'macOS', candidates: [
+    { test: /-macos-x64\.dmg$/, meta: 'Intel · disk image' },
+    { test: /-macos-x64\.zip$/, meta: 'Intel · .zip' },
+  ] },
+  { platform: 'Windows', candidates: [
+    { test: /-windows-x64-setup\.exe$/, meta: 'x64 · installer' },
+    { test: /^NotoSetup-.*\.exe$/, meta: 'x64 · installer' },
+  ] },
+  { platform: 'Windows', candidates: [{ test: /-windows-x64-portable\.zip$/, meta: 'x64 · portable zip' }] },
+  { platform: 'Linux', candidates: [{ test: /\.deb$/, meta: 'Debian / Ubuntu · .deb' }] },
+  { platform: 'Linux', candidates: [{ test: /\.rpm$/, meta: 'Fedora / openSUSE · .rpm' }] },
+  { platform: 'Linux', candidates: [{ test: /\.AppImage$/, meta: 'Any distribution · AppImage' }] },
 ]
 
 function downloadsFrom(assets: unknown): ReleaseDownload[] {
   if (!Array.isArray(assets)) return []
   const found: ReleaseDownload[] = []
-  for (const kind of PLATFORMS) {
-    const asset = (assets as RawAsset[]).find(
-      (entry) => typeof entry.name === 'string' && kind.test.test(entry.name),
-    )
-    if (asset && typeof asset.name === 'string' && typeof asset.browser_download_url === 'string') {
-      found.push({ platform: kind.platform, meta: kind.meta, file: asset.name, url: asset.browser_download_url })
+  for (const row of PLATFORMS) {
+    for (const candidate of row.candidates) {
+      const asset = (assets as RawAsset[]).find(
+        (entry) => typeof entry.name === 'string' && candidate.test.test(entry.name),
+      )
+      if (asset && typeof asset.name === 'string' && typeof asset.browser_download_url === 'string') {
+        found.push({ platform: row.platform, meta: candidate.meta, file: asset.name, url: asset.browser_download_url })
+        break
+      }
     }
   }
   return found
