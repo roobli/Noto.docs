@@ -10,8 +10,8 @@ Drafted from a review of every public roobli repository and adopted by the
 owner on 2026-09-29; the [decision log](./decisions) records each decision and
 what is still open. Facts were first written as of Noto `v0.0.2-alpha.113`
 and updated on 2026-10-20 to Noto `v0.0.3` and `@roobli/md` `v0.1.20`. The
-release status and licenses below were updated on 2026-11-20 for Noto
-`v0.1.1`, `@roobli/md` `v0.1.25` and `@roobli/vault` `v0.2.1`.
+release status and licenses below were updated on 2026-12-05 for Noto
+`v0.1.2`, `@roobli/md` `v0.1.25` and `@roobli/vault` `v0.2.1`.
 :::
 
 This section is where the project writes down what it is trying to be, so that
@@ -103,7 +103,7 @@ or waits its turn.
 
 | Repository | Role | License | Maturity | Proposed stance |
 | --- | --- | --- | --- | --- |
-| [Noto](https://github.com/roobli/Noto) | The product | AGPL-3.0-only | `0.1.1`, released 19 November 2026, unsigned | All roadmap focus. |
+| [Noto](https://github.com/roobli/Noto) | The product | AGPL-3.0-only | `0.1.2`, released 5 December 2026, unsigned | All roadmap focus. |
 | [@roobli/md](https://github.com/roobli/md) | The platform: Noto's engine | AGPL-3.0-only from `v0.1.25`; `v0.1.24` and earlier MIT | `0.1.x`, consumed by git tag | A library with a contract: changelog, API reference, semver, npm once the contract settles. |
 | [@roobli/vault](https://github.com/roobli/vault) | The folder's memory, shared by a person and their agents | AGPL-3.0-only | `0.2.x`, consumed by git tag, embedded in Noto since `0.1.0` | A library and a command line with a contract, beside the engine. |
 | [Noto.docs](https://github.com/roobli/Noto.docs) | The front door, and the first web host of Noto's core | CC BY 4.0 for prose, MIT for code | Live; release facts generated at build time | The single source of truth for users, built with Noto's own engine ([web track](./roadmap#web)). |

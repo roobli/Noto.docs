@@ -79,7 +79,7 @@ function compare(a: Parsed, b: Parsed): number {
 
 /*
  * One row per download a reader chooses between, each with the names it has
- * had, newest first. Releases after 0.1.1 carry a disk image per Mac, a setup
+ * had, newest first. From 0.1.2 releases carry a disk image per Mac, a setup
  * wizard and a portable zip for Windows, and an AppImage; 0.1.1 and earlier
  * carry a zip per Mac and Squirrel's NotoSetup. A release shows whichever it
  * has, so the page is right on both sides of the change.
