@@ -14,61 +14,96 @@ Follow the steps below so the first launch is smooth.
 
 ## macOS
 
-Mac builds come as a zip; there is no `.dmg` yet.
-
-1. Download `Noto-<version>-macos-arm64.zip` for Apple silicon, or
-   `Noto-<version>-macos-x64.zip` for an Intel Mac. The Intel zip is in
-   releases after `v0.0.2-alpha.113`; before that, an Intel Mac has no build
-   it can run.
-2. Unzip. You should get `Noto.app` (move it to `/Applications` if you like).
-3. **First open.** Double-click `Noto.app` once. macOS says it cannot check
-   Noto for malicious software; click **Done**. Then open
+1. Download `Noto-<version>-macos-arm64.dmg` for Apple silicon, or
+   `Noto-<version>-macos-x64.dmg` for an Intel Mac.
+2. Open it. A window shows Noto beside your Applications folder; drag Noto
+   onto Applications, then eject the disk image.
+3. **First open.** Double-click Noto in Applications once. macOS says it
+   cannot check Noto for malicious software; click **Done**. Then open
    **System Settings → Privacy & Security**, scroll down to **Security**, and
    click **Open Anyway** next to the message about Noto. It is there for about
    an hour after you tried to open the app. Confirm in the dialog that follows
    and enter your login password. From then on Noto opens with a double-click.
 
-   Or in Terminal, from the folder that contains `Noto.app`:
+   Or in Terminal:
 
    ```sh
-   xattr -cr Noto.app && open Noto.app
+   xattr -cr /Applications/Noto.app && open /Applications/Noto.app
    ```
 
    On macOS 14 Sonoma and older you can also Right-click (or Control-click)
-   `Noto.app`, choose **Open**, then confirm **Open**. From macOS 15 Sequoia on
+   Noto, choose **Open**, then confirm **Open**. From macOS 15 Sequoia on
    that shortcut is gone; use **Open Anyway** or the Terminal line.
+
+Noto appears under **Open With** for Markdown files in Finder without taking
+them from the app you already open them with.
+
+Releases up to 0.1.1 came as `Noto-<version>-macos-arm64.zip` and
+`-x64.zip`; unzip one and move `Noto.app` to Applications. Later releases
+carry the zips too, for the in-app updater.
 
 ### What the dialogs mean
 
 | Dialog | What to do |
 | --- | --- |
 | **"Noto" Not Opened** / **Apple could not verify "Noto" is free of malware** / **unidentified developer** | Try to open Noto once, then **System Settings → Privacy & Security → Open Anyway** and enter your login password. Or run the `xattr` line above. On macOS 14 and older, Right-click → **Open** also works. After that, double-click works. |
-| **"Noto" is damaged and can't be opened** | Re-download the zip from the current release (avoid an old cached copy). Then run `xattr -cr Noto.app` and open it again. |
+| **"Noto" is damaged and can't be opened** | Download the disk image again from the current release (avoid an old cached copy). Then run `xattr -cr /Applications/Noto.app` and open it again. |
 
 True notarization (no Gatekeeper prompt) needs an Apple Developer identity on
 the release machine. Until then, the warning on first open is normal.
 
 ## Windows
 
-1. Download `NotoSetup-<version>.exe`.
-2. Run the installer. If SmartScreen says **Windows protected your PC**, click
-   **More info**, then **Run anyway**.
-3. Finish the installer and launch Noto from the Start menu.
+**Installer.** Download `Noto-<version>-windows-x64-setup.exe` and run it. If
+SmartScreen says **Windows protected your PC**, click **More info**, then
+**Run anyway**. The wizard follows the usual steps, in the language Windows
+shows its own dialogs in:
+
+1. **Welcome**, then the **license** (Noto is AGPL-3.0); click **I Agree**.
+2. **Only for me** (no administrator needed) or **Anyone who uses this
+   computer** (asks for administrator rights).
+3. **Destination folder.** The default is `%LOCALAPPDATA%\Programs\Noto` for
+   you alone or `C:\Program Files\Noto` for everyone. **Browse…** to put it
+   anywhere else, another drive included; picking `D:\Apps` installs into
+   `D:\Apps\Noto`.
+4. **Install**, then **Finish**, with **Run Noto** ticked.
+
+Noto lands in the Start menu and on the desktop, can be removed from
+**Settings → Apps**, and is offered under **Open with** for Markdown files
+without changing which app a double-click uses. A later version installed
+over it keeps the folder you chose; removing Noto leaves your settings in
+`%APPDATA%\Noto`. If 0.1.1 or earlier is installed, the wizard removes that
+copy and keeps your settings.
+
+**Portable.** Download `Noto-<version>-windows-x64-portable.zip`, extract it
+anywhere, a USB drive included, and run `Noto.exe`. The `data` folder beside
+it holds this copy's settings, history and plugins, so the whole folder can
+move to another computer. Delete `data` to have it use `%APPDATA%\Noto` like
+the installed app.
+
+Releases up to 0.1.1 came as `NotoSetup-<version>.exe`, which installs
+without asking anything into `%LOCALAPPDATA%\Noto`.
 
 ## Linux
 
-- **Debian / Ubuntu:** `sudo apt install ./noto_<version>_amd64.deb` (exact
-  filename varies by tag; check the release assets).
+- **Debian / Ubuntu:** `sudo apt install ./noto_<version>_amd64.deb`
 - **Fedora / openSUSE:** `sudo rpm -i noto-<version>-1.x86_64.rpm`
+- **Any distribution:** `Noto-<version>-linux-x86_64.AppImage`; make it
+  executable (`chmod +x`) and run it. It needs FUSE, which most desktops
+  have; without it, run it with `--appimage-extract-and-run`.
 
-No code signing is required on typical Linux desktops for these packages.
+The deb and rpm put Noto in the application menu and declare it for Markdown,
+so it is offered under Open With. A default you chose yourself stays; on a
+desktop where nothing was chosen, Linux may pick Noto, and
+`xdg-mime default <app>.desktop text/markdown` sets it back. No code signing
+is required on typical Linux desktops for these packages.
 
 ## In-app updates
 
 Packaged builds can check GitHub Releases from **Settings → Updates**:
 
-- **Stable** (default) — formal releases only
-- **Testing** — includes prerelease alphas
+- **Stable** (default): formal releases only
+- **Testing**: includes prerelease alphas
 
 Check-on-launch is off by default. Until builds are signed, Noto does not
 install an update itself on any platform: a found update opens its download on
