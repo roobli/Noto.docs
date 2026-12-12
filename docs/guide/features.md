@@ -8,7 +8,7 @@ The same list as the guide behind `?` in Noto's title bar, chapter by chapter. K
 
 Typora’s table keys, drawn live. Pick a row to watch it move, or press Try it here to drive the drawn table with your real keys.
 
-### Enter in a table <Badge type="tip" text="after 0.1.2" />
+### Enter in a table
 
 Moves down the column and selects the cell’s words so typing replaces them. From the last row, leaves the table for the block below or makes a new line at the note’s end.
 
@@ -32,41 +32,41 @@ Opens the size picker and inserts a table where the caret sits.
 
 <kbd>⌥⌘T</kbd> / <kbd>Ctrl+Alt+T</kbd> Insert Table
 
-### Add Row Below <Badge type="tip" text="after 0.1.2" />
+### Add Row Below
 
 Inserts an empty row under the caret’s and lands in its first cell. Outside a table the same key is a line break.
 
 <kbd>⌘↩</kbd> / <kbd>Ctrl+↩</kbd> Add Row Below
 
-### Delete Row <Badge type="tip" text="after 0.1.2" />
+### Delete Row
 
 Removes the row and lands at the start of the row that took its place, or the row above when it was the last. Deleting the header promotes the first body row.
 
 <kbd>⇧⌘⌫</kbd> / <kbd>Ctrl+Shift+⌫</kbd> Delete Row
 
-### Move Row <Badge type="tip" text="after 0.1.2" />
+### Move Row
 
 Swaps the row up or down past its neighbour while keeping the header on top. On Windows and Linux, Alt+Up and Alt+Down move rows too.
 
 <kbd>⌃⌘↑</kbd> Move Row Up · <kbd>⌃⌘↓</kbd> Move Row Down
 
-### Move Column <Badge type="tip" text="after 0.1.2" />
+### Move Column
 
 Moves the column left or right, carrying the header and every cell in it together.
 
 <kbd>⌃⌘←</kbd> / <kbd>Alt+Shift+←</kbd> Move Column Left · <kbd>⌃⌘→</kbd> / <kbd>Alt+Shift+→</kbd> Move Column Right
 
-### Add Row Above &amp; Add Column <Badge type="tip" text="after 0.1.2" />
+### Add Row Above &amp; Add Column
 
 Inserts a row above or a column before or after the caret. Give any of them a shortcut by clicking Add a key.
 
-### Down / Up at the note’s edge <Badge type="tip" text="after 0.1.2" />
+### Down / Up at the note’s edge
 
 Down from the last row of a table that ends the note makes a plain line below it; Up from the header of one that starts the note makes one above. An empty last line is never saved.
 
 <kbd>↓</kbd> · <kbd>↑</kbd>
 
-### Backspace after a table <Badge type="tip" text="after 0.1.2" />
+### Backspace after a table
 
 At the start of the line right after a table, joins its words into the table’s last cell instead of selecting the whole table.
 
@@ -118,7 +118,7 @@ The outline in the rail. If you came from Files, pressing the key a second time 
 
 <kbd>⌃2</kbd> / <kbd>Alt+2</kbd> Toggle Outline
 
-### Show Changes <Badge type="tip" text="after 0.1.2" />
+### Show Changes
 
 The rail’s Changes view, at four scopes: everything uncommitted, the staged part, the unstaged part, or what a commit did, stepping back through history with [ and ]. Rows show lines added and removed; pressing one opens it with its diff, whose bar switches scope too.
 
@@ -256,7 +256,7 @@ Right-click offers Format, Paragraph, Insert and Copy as Markdown. Long lines in
 
 <kbd>Right-click</kbd> · <kbd>Wrap</kbd>
 
-### Collapsible sections, GitHub’s way <Badge type="tip" text="after 0.1.2" />
+### Collapsible sections, GitHub’s way
 
 A &lt;details&gt; written around Markdown folds on the page, closed unless the file says open; its summary opens it, a search opens it, and right-click writes open into the file. A centred &lt;div&gt; centres what it holds, a &#96;&#96;&#96;math fence is typeset, and a &lt;picture&gt; shows its dark source in the dark theme.
 
@@ -266,7 +266,7 @@ A &lt;details&gt; written around Markdown folds on the page, closed unless the f
 
 Inspect raw Markdown, quiet the page, or scale the typography.
 
-### Source Code Mode <Badge type="tip" text="after 0.1.2" />
+### Source Code Mode
 
 Show the whole note as the exact Markdown text it is saved as. The caret stays on the same character, at the same height on the page, going in and coming back.
 
@@ -300,7 +300,7 @@ Inspect diagram errors, Mermaid diagnostics and logs when a chart or plugin misb
 
 Create, open, save, reopen and configure.
 
-### A note deleted on disk <Badge type="tip" text="after 0.1.2" />
+### A note deleted on disk
 
 When another program deletes an open note, its name is struck through and you choose: Restore writes it back, Save a copy puts it elsewhere, Discard lets it go with Undo, and Reopen Closed File brings it back later in the session.
 
@@ -474,19 +474,19 @@ Mermaid 12 with ELK layout and semantic role classes, native timeline blocks, an
 
 <kbd>&#96;&#96;&#96;mermaid</kbd> · <kbd>&#96;&#96;&#96;timeline</kbd>
 
-### Move or disable any shortcut <Badge type="tip" text="after 0.1.2" />
+### Move or disable any shortcut
 
 Click any rebindable key chip here or in Settings → Shortcuts to record a new key, swap it with another command, turn it off, or put it back to default.
 
 <kbd>Shortcuts</kbd>
 
-### About, updates and what is new <Badge type="tip" text="after 0.1.2" />
+### About, updates and what is new
 
 About says which build this is, whether a newer one is out, and its licence and components. Noto checks once a day and answers in the window when you ask; What’s New lists each release from this guide, and Copy Version Info is ready for a problem report.
 
 <kbd>Help menu</kbd>
 
-### Choose the app icon <Badge type="tip" text="after 0.1.2" />
+### Choose the app icon
 
 The ribbon in ink and ember, indigo and coral, deep teal and sun, or a living gradient, on a light or dark tile or one that follows the theme. The Dock and the window take it at once.
 

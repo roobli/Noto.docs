@@ -4,9 +4,7 @@
 
 Each release's new features, as the guide in Noto lists them, and the rest of what changed. The [changelog](https://github.com/roobli/Noto/blob/main/CHANGELOG.md) has every line in full.
 
-## After 0.1.2
-
-In the code now, and in the next release.
+## Noto 0.2.0
 
 - **Enter in a table.** Moves down the column and selects the cell’s words so typing replaces them. From the last row, leaves the table for the block below or makes a new line at the note’s end.
 - **Add Row Below.** Inserts an empty row under the caret’s and lands in its first cell. Outside a table the same key is a line break.
