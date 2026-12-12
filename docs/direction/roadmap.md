@@ -10,7 +10,7 @@ The owner adopted this roadmap on 2026-09-29; each decision behind it is in
 the [decision log](./decisions#decided). The first release outside alpha was
 `0.0.3`, on 2026-10-17, shipped unsigned under D2 as amended that day.
 `0.0.4` followed on 2026-11-03, `0.1.0` on 2026-11-10, `0.1.1` on
-2026-11-19 and `0.1.2` on 2026-12-05, all unsigned.
+2026-11-19, `0.1.2` on 2026-12-05 and `0.2.0` on 2026-12-12, all unsigned.
 :::
 
 Three horizons, each ending in a gate rather than a date. Work moves to the
@@ -293,4 +293,5 @@ version number its meaning back. Since then the table has held: one alpha,
 release outside alpha ([D2, amended](./decisions#decided)), then two alphas,
 `v0.0.4-alpha.1` on 25 October and `v0.0.4-alpha.2` on 27 October, the
 second early because its fixes protected files, `0.0.4` on 3 November,
-`0.1.0` on 10 November, `0.1.1` on 19 November and `0.1.2` on 5 December.
+`0.1.0` on 10 November, `0.1.1` on 19 November, `0.1.2` on 5 December
+and `0.2.0` on 12 December.
