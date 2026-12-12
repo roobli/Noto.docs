@@ -26,6 +26,7 @@ In the code now, and in the next release.
 
 ### Changed
 
+- Changes and the diff view choose like the rest of Noto
 - Updates are checked, and the check answers
 - Search in Notes follows the tree's focus
 - One weight for every line icon
