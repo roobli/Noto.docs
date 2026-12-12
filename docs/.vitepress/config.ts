@@ -94,7 +94,7 @@ export default defineConfig({
 
   themeConfig: {
     siteTitle: 'Noto',
-    logo: false,
+    logo: '/noto-mark.svg',
 
     nav: [
       { text: 'Product', link: '/' },
@@ -102,6 +102,10 @@ export default defineConfig({
         text: 'Docs',
         link: '/guide/install',
         activeMatch: '/guide/',
+      },
+      {
+        text: "What's new",
+        link: '/whats-new',
       },
       {
         text: 'Direction',
@@ -125,10 +129,13 @@ export default defineConfig({
           items: [
             { text: 'Install', link: '/guide/install' },
             { text: 'Using Noto', link: '/guide/using' },
+            { text: 'What Noto can do', link: '/guide/features' },
+            { text: 'Keyboard shortcuts', link: '/guide/shortcuts' },
             { text: 'Plugins', link: '/guide/plugins' },
             { text: 'Theming', link: '/guide/theming' },
             { text: 'Remote control', link: '/guide/remote-control' },
             { text: 'Engine preview', link: '/guide/engine-preview' },
+            { text: 'License and privacy', link: '/licenses' },
           ],
         },
       ],
