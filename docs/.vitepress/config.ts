@@ -5,12 +5,12 @@ export default defineConfig({
   title: 'Noto',
   description:
     'A Markdown editor that edits the rendered document and keeps the file byte for byte.',
-  base: '/Noto.docs/',
+  base: '/',
   cleanUrls: true,
   lastUpdated: { formatOptions: { year: 'numeric', month: 'long', day: 'numeric' } },
 
   head: [
-    ['link', { rel: 'icon', href: '/Noto.docs/favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     // System fonts only: no web-font request, no layout shift, native CJK.
     ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f7f8fa' }],
     ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#111316' }],
