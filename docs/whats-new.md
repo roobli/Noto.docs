@@ -4,6 +4,14 @@
 
 Each release's new features, as the guide in Noto lists them, and the rest of what changed. The [changelog](https://github.com/roobli/Noto/blob/main/CHANGELOG.md) has every line in full.
 
+## Noto 0.2.1
+
+### Fixed
+
+- A picture with no alt no longer stops a note from saving, or blanks the window
+- The link round a picture stays
+- Quitting always ends
+
 ## Noto 0.2.0
 
 - **Enter in a table.** Moves down the column and selects the cell’s words so typing replaces them. From the last row, leaves the table for the block below or makes a new line at the note’s end.

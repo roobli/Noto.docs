@@ -42,7 +42,7 @@ type-fest 0.13.1, type-fest 0.21.3, type-fest 1.4.0
 
 ### AGPL-3.0-only (2)
 
-@roobli/md 0.1.25, @roobli/vault 0.2.1
+@roobli/md 0.1.26, @roobli/vault 0.2.2
 
 ### MPL-2.0 (2)
 
